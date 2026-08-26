@@ -1,0 +1,16 @@
+[Unit]
+Description=Airbrake UART CSV logger
+After=local-fs.target
+
+[Service]
+Type=simple
+User=freya
+Group=dialout
+WorkingDirectory=/home/freya
+ExecStartPre=/bin/sh -c 'until [ -e /dev/serial0 ]; do sleep 1; done'
+ExecStart=/usr/bin/python3 /home/freya/pi_uart_csv_logger.py --port /dev/serial0 --baud 115200 --log-root /home/freya/airbrake_logs
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
